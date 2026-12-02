@@ -1487,44 +1487,63 @@ body.is-locked {
   opacity: 0.82;
 }
 
-/* Fruit-Sticker Frosted Navy Footer */
+/* Sleek Thin Frosted Navy Footer */
 .site-footer {
-  padding: 2.2rem 0 3rem;
+  padding: 1.1rem 0 1.85rem;
 }
 
 .sticker-footer-card {
   position: relative;
   overflow: hidden;
-  border-radius: 30px;
-  padding: 3.4rem 2rem 2rem;
+  border-radius: 24px;
+  padding: 1.4rem 1.75rem 1.05rem;
   text-align: center;
   background: linear-gradient(145deg, rgba(29, 40, 69, 0.92) 0%, rgba(44, 58, 93, 0.88) 54%, rgba(68, 86, 124, 0.9) 100%);
-  border: 1px solid rgba(253, 246, 238, 0.28);
+  border: 1px solid rgba(253, 246, 238, 0.3);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(253, 246, 238, 0.36), 0 26px 60px rgba(29, 40, 69, 0.28);
+  box-shadow: inset 0 1px 0 rgba(253, 246, 238, 0.36), 0 20px 46px rgba(29, 40, 69, 0.24);
+}
+
+.sticker-footer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--champagne), var(--ivory), var(--champagne), transparent);
+  opacity: 0.7;
 }
 
 .footer-eyebrow {
   display: inline-block;
-  padding: 0.28rem 0.9rem;
+  padding: 0.2rem 0.76rem;
   border-radius: 999px;
-  background: rgba(253, 246, 238, 0.14);
-  border: 1px solid rgba(218, 189, 157, 0.4);
+  background: rgba(253, 246, 238, 0.12);
+  border: 1px solid rgba(218, 189, 157, 0.38);
   color: var(--champagne);
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.5rem;
 }
 
 .footer-big-title {
-  margin: 0 auto 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 auto 0.45rem;
   max-width: 680px;
-  font-size: clamp(2rem, 4.8vw, 3.25rem);
+  font-size: clamp(1.42rem, 3.3vw, 2.1rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.18;
+}
+
+.footer-title-text {
   background: linear-gradient(90deg, var(--ivory), var(--champagne), var(--powder), var(--ivory));
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -1533,34 +1552,45 @@ body.is-locked {
   animation: gradientFlow 6s linear infinite;
 }
 
+.footer-title-emoji {
+  line-height: 1;
+}
+
 .footer-blessings {
-  margin: 0 auto 2rem;
-  max-width: 560px;
-  font-weight: 600;
-  font-size: clamp(0.96rem, 1.8vw, 1.08rem);
+  margin: 0 auto 0.95rem;
+  max-width: 580px;
+  font-weight: 500;
+  font-size: clamp(0.84rem, 1.45vw, 0.95rem);
+  line-height: 1.55;
   color: var(--text-muted-light);
 }
 
+.footer-sticker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
 .diecut-sticker {
-  position: absolute;
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  padding: 0.42rem 0.92rem;
+  gap: 0.3rem;
+  padding: 0.24rem 0.68rem;
   border-radius: 999px;
-  border: 3px solid var(--ivory);
+  border: 1.5px solid rgba(253, 246, 238, 0.75);
   font-family: inherit;
-  font-weight: 800;
-  font-size: 0.84rem;
+  font-weight: 700;
+  font-size: 0.74rem;
   cursor: pointer;
-  box-shadow: 0 12px 24px rgba(16, 22, 38, 0.42);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-  z-index: 3;
+  box-shadow: 0 6px 14px rgba(16, 22, 38, 0.28);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
 
 .diecut-sticker:hover {
-  transform: scale(1.12) rotate(0deg) translateY(-4px) !important;
-  box-shadow: 0 18px 32px rgba(167, 188, 207, 0.42);
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 10px 20px rgba(167, 188, 207, 0.36);
 }
 
 .sticker-pink { background: linear-gradient(135deg, var(--navy), #3E5280); color: var(--ivory); }
@@ -1570,36 +1600,29 @@ body.is-locked {
 .sticker-cherry { background: linear-gradient(135deg, var(--slate), #6B7B90); color: #fff; }
 .sticker-gold { background: linear-gradient(135deg, var(--champagne), var(--ivory)); color: var(--navy-deep); }
 
-.sticker-pos-1 { top: 20px; left: 26px; transform: rotate(-9deg); }
-.sticker-pos-2 { top: 22px; right: 28px; transform: rotate(8deg); }
-.sticker-pos-3 { top: 46%; left: 24px; transform: rotate(7deg); }
-.sticker-pos-4 { top: 44%; right: 24px; transform: rotate(-8deg); }
-.sticker-pos-5 { bottom: 78px; left: 54px; transform: rotate(-6deg); }
-.sticker-pos-6 { bottom: 78px; right: 54px; transform: rotate(9deg); }
-
 .footer-bottom-bar {
   position: relative;
   z-index: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 0.82rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.6rem;
 }
 
 .footer-meta-pill,
 .footer-top-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.36rem 0.9rem;
+  gap: 0.32rem;
+  padding: 0.28rem 0.76rem;
   border-radius: 999px;
-  background: rgba(253, 246, 238, 0.14);
-  border: 1px solid rgba(218, 189, 157, 0.38);
+  background: rgba(253, 246, 238, 0.12);
+  border: 1px solid rgba(218, 189, 157, 0.36);
   color: var(--champagne);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-decoration: none;
   transition: transform 0.2s ease, background 0.2s ease;
@@ -1614,12 +1637,8 @@ body.is-locked {
 .footer-names {
   margin: 0;
   color: var(--text-muted-light);
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   font-weight: 600;
-}
-
-.sticker-tray-mobile {
-  display: none;
 }
 
 /* Lightbox */
@@ -1773,23 +1792,31 @@ body.is-locked {
     padding: 1.15rem 0;
   }
   .sticker-footer-card {
-    padding: 2.2rem 1.2rem 1.4rem;
+    padding: 1.15rem 1rem 0.9rem;
+    border-radius: 20px;
+  }
+  .footer-sticker-bar {
+    gap: 0.36rem;
+    margin-bottom: 0.8rem;
   }
   .diecut-sticker {
-    position: static;
-    transform: none !important;
-    font-size: 0.78rem;
-    padding: 0.34rem 0.78rem;
-  }
-  .sticker-tray-mobile {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.55rem;
-    margin-bottom: 1.4rem;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.56rem;
   }
   .footer-bottom-bar {
     justify-content: center;
+    padding-top: 0.68rem;
+    gap: 0.45rem;
+  }
+  .footer-names {
+    width: 100%;
+    order: -1;
+    font-size: 0.76rem;
+  }
+  .footer-meta-pill,
+  .footer-top-btn {
+    font-size: 0.72rem;
+    padding: 0.24rem 0.66rem;
   }
 }
 
@@ -1902,16 +1929,80 @@ body.is-locked {
     opacity: 0.34;
   }
   .cover-bloom {
-    width: 68px;
+    width: 54px;
+    opacity: 0.85;
   }
+  .cb-1 { top: 2%; left: 3%; }
+  .cb-2 { top: 2%; right: 3%; }
+  .cb-3 { bottom: 11%; left: 4%; }
+  .cb-4 { bottom: 11%; right: 4%; }
   .cover-top-pill {
     top: 14px;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
+    padding: 0.32rem 0.85rem;
   }
-  .charm-left-top { top: 64px; left: 10px; }
-  .charm-right-top { top: 64px; right: 10px; }
-  .charm-left-bot { bottom: 20px; left: 10px; }
-  .charm-right-bot { bottom: 20px; right: 10px; }
+  .cover-side-charm {
+    font-size: 0.66rem;
+    padding: 0.25rem 0.6rem;
+    border-width: 1.5px;
+  }
+  .charm-left-top { top: 62px; left: 10px; }
+  .charm-right-top { top: 62px; right: 10px; }
+  .charm-left-bot { bottom: 16px; left: 10px; }
+  .charm-right-bot { bottom: 16px; right: 10px; }
+  .gift-card {
+    padding: 1.15rem 0.95rem 1.35rem;
+    border-radius: 22px;
+  }
+  .ribbon-stage {
+    width: calc(100% + 1.9rem);
+    margin: -0.1rem -0.95rem 0.45rem;
+    height: 132px;
+  }
+  .ribbon-strap {
+    top: 29px;
+    height: 34px;
+  }
+  .ribbon-bow-img {
+    width: 168px;
+  }
+  .gift-card-content {
+    gap: 0.58rem;
+  }
+  .gift-pop-badge {
+    font-size: clamp(0.62rem, 2.6vw, 0.72rem);
+    line-height: 1.3;
+    padding: 0.32rem 0.7rem;
+    gap: 0.34rem;
+  }
+  .gift-title {
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+  .gift-tap-cta {
+    font-size: 0.78rem;
+    padding: 0.42rem 1rem;
+  }
+  .title-kicker {
+    font-size: 1rem;
+  }
+  .couple-name {
+    font-size: clamp(1.75rem, 8.2vw, 2.35rem);
+  }
+  .hero-subtitle {
+    font-size: 0.85rem;
+    line-height: 1.56;
+  }
+  .section-tag {
+    font-size: 0.7rem;
+    padding: 0.24rem 0.76rem;
+  }
+  .section-title {
+    font-size: clamp(1.22rem, 5.2vw, 1.58rem);
+  }
+  .section-desc {
+    font-size: 0.82rem;
+  }
   /* Keep 2-column side-by-side desktop pill layout on mobile */
   .hero-stats-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -703,8 +703,7 @@
 
   function setupFooterStickers() {
     const card = document.querySelector('.sticker-footer-card');
-    const tray = document.getElementById('sticker-tray-mobile');
-    if (!card || !tray) return;
+    if (!card) return;
 
     const stickers = Array.from(card.querySelectorAll('.diecut-sticker'));
     stickers.forEach((sticker) => {
@@ -713,18 +712,6 @@
         launchConfetti(45);
       });
     });
-
-    function placeStickersForViewport() {
-      if (window.innerWidth <= 860) {
-        stickers.forEach((s) => tray.appendChild(s));
-      } else {
-        const eyebrow = card.querySelector('.footer-eyebrow');
-        stickers.forEach((s) => card.insertBefore(s, eyebrow));
-      }
-    }
-
-    placeStickersForViewport();
-    window.addEventListener('resize', placeStickersForViewport);
   }
 
   function setupGiftRibbonGate() {
