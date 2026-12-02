@@ -442,10 +442,7 @@
         <article class="wish-story-row ${photoLeft ? 'is-photo-left' : ''}">
           <div class="wish-quote-col ${quoteAnim}">
             <div class="wish-quote-card">
-              <div class="wish-card-meta-top">
-                <span class="wish-step-label">પગલું ${escapeHtml(stepBadge)}</span>
-                ${wish.tag ? `<span class="wish-tag-pill">${escapeHtml(wish.tag)}</span>` : ''}
-              </div>
+              ${wish.tag ? `<span class="wish-tag-pill">${escapeHtml(wish.tag)}</span>` : ''}
               <p class="wish-quote-text"><span class="wish-quote-mark" aria-hidden="true">“</span>${escapeHtml(wish.message)}</p>
               <div class="wish-author-line">
                 <span>— ${escapeHtml(wish.author || 'પ્રીતિ')}</span>
@@ -788,6 +785,7 @@
       setupHaloArchHero(allPhotos, siteData.heroPhoto);
       renderGallery();
       setupScrollReveal();
+      window.dispatchEvent(new Event('resize'));
       if (!hasGate) {
         setTimeout(() => launchConfetti(70), 450);
       }

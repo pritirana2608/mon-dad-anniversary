@@ -1049,6 +1049,12 @@ body.is-locked {
   user-select: none;
 }
 
+@media (max-height: 700px) {
+  .polaroid-viewport {
+    height: 365px;
+  }
+}
+
 .polaroid-track {
   position: relative;
   width: 100%;
@@ -1424,38 +1430,13 @@ body.is-locked {
   transform: translateY(-4px);
 }
 
-.wish-card-meta-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 0.85rem;
-}
-
-.wish-step-label {
-  display: inline-block;
-  padding: 0.24rem 0.72rem;
-  border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  background: rgba(218, 189, 157, 0.28);
-  border: 1px solid rgba(218, 189, 157, 0.55);
-  color: var(--navy);
-}
-
-.wish-story-row:nth-child(even) .wish-step-label {
-  background: rgba(253, 246, 238, 0.14);
-  border-color: rgba(253, 246, 238, 0.3);
-  color: var(--ivory);
-}
-
 .wish-tag-pill {
   display: inline-block;
   padding: 0.26rem 0.86rem;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 800;
+  margin-bottom: 0.85rem;
 }
 
 .wish-story-row:nth-child(odd) .wish-tag-pill {
