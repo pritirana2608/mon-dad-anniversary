@@ -501,8 +501,9 @@
   function getCardStep() {
     const vp = document.getElementById('polaroid-viewport');
     const vw = vp ? vp.clientWidth : window.innerWidth;
-    const cardW = vw < 560 ? 222 : 266;
-    const gap = vw < 560 ? 22 : 36;
+    const isNarrow = window.innerWidth <= 560;
+    const cardW = isNarrow ? 208 : 266;
+    const gap = isNarrow ? 20 : 36;
     return { vw, cardW, step: cardW + gap };
   }
 

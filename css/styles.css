@@ -1731,14 +1731,34 @@ body.is-locked {
     grid-template-columns: 1fr;
     gap: 1.4rem;
   }
+  .wish-story-row {
+    grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr);
+  }
+  .wish-quote-col,
+  .wish-story-row.is-photo-left .wish-photo-col {
+    padding-right: 10px;
+  }
+  .wish-photo-col,
+  .wish-story-row.is-photo-left .wish-quote-col {
+    padding-left: 10px;
+  }
+  .roadmap-arm-left { left: -10px; }
+  .roadmap-arm-right { right: -10px; }
+  .roadmap-node {
+    width: 42px;
+    height: 42px;
+  }
+  .roadmap-node-num {
+    font-size: 0.88rem;
+  }
   .wish-quote-card {
-    padding: 1.4rem 1.2rem;
+    padding: 1.25rem 1.05rem;
   }
   .reveal-left {
-    transform: translate3d(-28px, 0, 0);
+    transform: translate3d(-24px, 0, 0);
   }
   .reveal-right {
-    transform: translate3d(28px, 0, 0);
+    transform: translate3d(24px, 0, 0);
   }
   .hero-section {
     padding: 1.25rem 0 2.4rem;
@@ -1773,74 +1793,113 @@ body.is-locked {
   }
 }
 
-@media (max-width: 700px) {
+/* Keep the exact desktop centered journey-line zig-zag roadmap on mobile */
+@media (max-width: 600px) {
+  #wishes-quotes .container {
+    width: 95%;
+  }
   .roadmap-shell {
-    padding: 1.6rem 0 1.8rem;
+    padding: 1.45rem 0 1.65rem;
   }
   .roadmap-rail {
-    left: 22px;
+    width: 4px;
   }
   .roadmap-cap {
-    width: 30px;
-    height: 30px;
-    font-size: 0.82rem;
+    width: 28px;
+    height: 28px;
+    font-size: 0.74rem;
   }
   .wish-rows-list {
-    gap: 2rem;
+    gap: 1.45rem;
   }
-  .wish-story-row,
-  .wish-story-row.is-photo-left {
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: 0.9rem 0.75rem;
-    align-items: start;
-  }
-  .roadmap-node-col {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    height: 46px;
-    margin-top: 0.55rem;
-  }
-  .roadmap-node {
-    width: 42px;
-    height: 42px;
-  }
-  .roadmap-node-num {
-    font-size: 0.9rem;
-  }
-  .roadmap-arm-left {
-    display: none;
-  }
-  .roadmap-arm-right {
-    right: -12px;
-  }
-  .wish-photo-col,
-  .wish-story-row.is-photo-left .wish-photo-col {
-    grid-column: 2;
-    grid-row: 1;
-    padding: 0;
-    justify-content: flex-start;
+  .wish-story-row {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
   }
   .wish-quote-col,
-  .wish-story-row.is-photo-left .wish-quote-col {
-    grid-column: 2;
-    grid-row: 2;
-    padding: 0;
-    justify-content: flex-start;
+  .wish-story-row.is-photo-left .wish-photo-col {
+    padding-right: 7px;
   }
-  .wish-photo-card,
+  .wish-photo-col,
+  .wish-story-row.is-photo-left .wish-quote-col {
+    padding-left: 7px;
+  }
+  .roadmap-node-col {
+    height: 40px;
+  }
+  .roadmap-node {
+    width: 32px;
+    height: 32px;
+    border-width: 2px;
+    box-shadow: 0 6px 16px rgba(29, 40, 69, 0.3), 0 0 0 4px rgba(218, 189, 157, 0.3);
+  }
+  .roadmap-node-col.is-visible .roadmap-node {
+    box-shadow: 0 8px 18px rgba(29, 40, 69, 0.34), 0 0 0 4px rgba(253, 246, 238, 0.62);
+  }
+  .roadmap-node-num {
+    font-size: 0.72rem;
+  }
+  .roadmap-arm {
+    height: 2px;
+  }
+  .roadmap-arm-left { left: -7px; }
+  .roadmap-arm-right { right: -7px; }
+  .roadmap-arm::before {
+    width: 6px;
+    height: 6px;
+    border-width: 1.5px;
+  }
+  .wish-photo-card {
+    padding: 5px;
+    border-radius: 14px;
+  }
+  .wish-photo-inner {
+    border-radius: 10px;
+    aspect-ratio: 4 / 5;
+  }
   .wish-quote-card {
-    max-width: 100%;
+    padding: 0.76rem 0.7rem;
+    border-radius: 14px;
+  }
+  .wish-tag-pill {
+    font-size: 0.62rem;
+    padding: 0.14rem 0.5rem;
+    margin-bottom: 0.42rem;
+  }
+  .wish-quote-text {
+    font-size: 0.74rem;
+    line-height: 1.54;
+    margin-bottom: 0.52rem;
+  }
+  .wish-quote-mark {
+    font-size: 1rem;
+    margin-right: 0.14rem;
+  }
+  .wish-author-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+    padding-top: 0.42rem;
+    font-size: 0.66rem;
+  }
+  .wish-relation-note {
+    font-size: 0.58rem;
+  }
+  .reveal-left {
+    transform: translate3d(-16px, 0, 0);
+  }
+  .reveal-right {
+    transform: translate3d(16px, 0, 0);
   }
 }
 
 @media (max-width: 560px) {
   .floral-corner {
-    width: 185px;
-    opacity: 0.56;
+    width: 170px;
+    opacity: 0.52;
   }
   .floating-bloom {
-    width: 56px;
-    opacity: 0.42;
+    width: 48px;
+    opacity: 0.34;
   }
   .cover-bloom {
     width: 68px;
@@ -1853,8 +1912,19 @@ body.is-locked {
   .charm-right-top { top: 64px; right: 10px; }
   .charm-left-bot { bottom: 20px; left: 10px; }
   .charm-right-bot { bottom: 20px; right: 10px; }
+  /* Keep 2-column side-by-side desktop pill layout on mobile */
   .hero-stats-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .stat-pill {
+    padding: 0.65rem 0.6rem;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+  }
+  .stat-pill strong {
+    font-size: 0.78rem;
   }
   .halo-viewport {
     height: 270px;
@@ -1871,14 +1941,14 @@ body.is-locked {
     padding: 1.15rem;
   }
   .polaroid-viewport {
-    height: 390px;
+    height: 355px;
   }
   .polaroid-card {
-    width: 222px;
+    width: 208px;
     padding: 9px 9px 13px;
   }
   .polaroid-caption {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 }
 
