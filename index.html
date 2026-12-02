@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>હેપ્પી એનિવર્સરી મમ્મી & પપ્પા 💖 • By Priti</title>
+  <meta name="description" content="પ્રીતિ તરફથી મમ્મી અને પપ્પાની લગ્ન વર્ષગાંઠની પ્રેમભરી અને એનિમેટેડ શુભેચ્છા." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Smooth Scroll Progress Hairline -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Animated Aurora & Real Floral Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="blob blob-1" data-parallax="26"></span>
+    <span class="blob blob-2" data-parallax="-32"></span>
+    <span class="blob blob-3" data-parallax="22"></span>
+    <div class="grid-overlay"></div>
+
+    <!-- Real Photorealistic Animated Flowers Layer -->
+    <div class="floral-bg-layer">
+      <img class="floral-corner floral-corner-tl" src="assets/floral-cluster.png" alt="" />
+      <img class="floral-corner floral-corner-br" src="assets/floral-cluster.png" alt="" />
+      <img class="floating-bloom bloom-1" src="assets/bloom-navy.png" alt="" />
+      <img class="floating-bloom bloom-2" src="assets/bloom-ivory.png" alt="" />
+      <img class="floating-bloom bloom-3" src="assets/bloom-blue.png" alt="" />
+      <img class="floating-bloom bloom-4" src="assets/bloom-navy.png" alt="" />
+      <img class="floating-bloom bloom-5" src="assets/bloom-ivory.png" alt="" />
+      <img class="floating-bloom bloom-6" src="assets/bloom-blue.png" alt="" />
+    </div>
+  </div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts" class="floating-hearts" aria-hidden="true"></div>
+
+  <!-- Real Satin Ribbon Unfold Gift Gate -->
+  <div id="gift-gate" class="gift-gate" role="dialog" aria-modal="true" aria-label="સરપ્રાઈઝ ગિફ્ટ કાર્ડ">
+    <!-- Top & Side Floating Cover Animations + Real Flowers -->
+    <div class="cover-decor" aria-hidden="true">
+      <img class="cover-bloom cb-1" src="assets/bloom-navy.png" alt="" />
+      <img class="cover-bloom cb-2" src="assets/bloom-ivory.png" alt="" />
+      <img class="cover-bloom cb-3" src="assets/bloom-blue.png" alt="" />
+      <img class="cover-bloom cb-4" src="assets/bloom-ivory.png" alt="" />
+      <span class="cover-sparkle sp-1">✨</span>
+      <span class="cover-sparkle sp-2">💙</span>
+      <span class="cover-sparkle sp-3">🥳</span>
+      <span class="cover-sparkle sp-4">✨</span>
+      <span class="cover-sparkle sp-5">🤍</span>
+      <span class="cover-sparkle sp-6">🎉</span>
+      <span class="cover-top-pill">✨ મમ્મી &amp; પપ્પા સ્પેશિયલ ✨</span>
+      <span class="cover-side-charm charm-left-top">💙 ૩ ડિસેમ્બર</span>
+      <span class="cover-side-charm charm-left-bot">🤍 Always Together</span>
+      <span class="cover-side-charm charm-right-top">🥳 Happy Anniversary</span>
+      <span class="cover-side-charm charm-right-bot">✨ Best Parents</span>
+    </div>
+
+    <div id="gift-card" class="gift-card" tabindex="0" role="button" aria-label="ટેપ કરીને રિબન ખોલો">
+      <div class="gift-flap gift-flap-left" aria-hidden="true"></div>
+      <div class="gift-flap gift-flap-right" aria-hidden="true"></div>
+
+      <div class="ribbon-stage" aria-hidden="true">
+        <div class="ribbon-strap ribbon-strap-left"></div>
+        <div class="ribbon-strap ribbon-strap-right"></div>
+        <img class="ribbon-bow-img" src="assets/ribbon-bow.png" alt="" />
+      </div>
+
+      <div class="gift-card-content">
+        <div class="gift-pop-badge">
+          <span class="chip-dot"></span>
+          <span id="hero-badge">Made with 💖 by Priti • દીકરી તરફથી ખાસ સરપ્રાઈઝ</span>
+        </div>
+        <h2 class="gift-title">મમ્મી &amp; પપ્પા માટે સરપ્રાઈઝ 🎁</h2>
+        <p class="gift-tap-cta">👆 ટેપ કરીને રિબન ખોલો</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Halo Arch Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container halo-hero-shell">
+        <div id="halo-stage" class="halo-stage reveal-up" data-parallax="-18">
+          <div class="halo-sun-glow" aria-hidden="true"></div>
+          <div class="halo-ring-outline" aria-hidden="true"></div>
+          <div id="halo-viewport" class="halo-viewport" tabindex="0" aria-label="૩ડી હેલો આર્ક ફોટો શોકેસ">
+            <div id="halo-track" class="halo-track"></div>
+          </div>
+        </div>
+
+        <div class="hero-content halo-hero-copy reveal-up" data-parallax="14">
+          <h1 class="hero-title">
+            <span class="title-kicker">હેપ્પી એનિવર્સરી 🥳</span>
+            <span id="hero-couple-name" class="couple-name gradient-text">મમ્મી &amp; પપ્પા</span>
+          </h1>
+
+          <p id="hero-subtitle" class="hero-subtitle">
+            હેપ્પી એનિવર્સરી મમ્મી &amp; પપ્પા! તમારી દીકરી પ્રીતિ તરફથી દુનિયાના બેસ્ટ, કૂલ અને OG Power Couple ને ઢગલો પ્રેમ 🔥🫶
+          </p>
+
+          <div class="hero-stats-row">
+            <div class="stat-pill">
+              <span class="stat-label">સ્પેશિયલ ડે 📅</span>
+              <strong id="hero-date">૩ ડિસેમ્બર • સ્પેશિયલ ડે</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">તમારો સાથ ✨</span>
+              <strong id="hero-years">સદાબહાર અને અતૂટ 💖</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daughter Priti's Love Section (B&W Collage Frame + Pop-Out Color Cutout) -->
+    <section id="message" class="section">
+      <div class="container">
+        <div class="daughter-feature-card reveal-up" data-parallax="12">
+          <div class="daughter-photo-wrap collage-frame" data-parallax="-16">
+            <div class="collage-inner">
+              <div id="daughter-bw-collage" class="collage-bw-grid" aria-hidden="true"></div>
+              <img
+                id="daughter-trio-photo"
+                class="collage-cutout-img"
+                src="assets/family-trio-cutout.png"
+                alt="મમ્મી, પ્રીતિ અને પપ્પા"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="daughter-letter">
+            <span class="section-tag">💌 FROM PRITI</span>
+            <h2 id="family-message-title" class="section-title">તમારી દીકરી પ્રીતિ તરફથી દિલથી પ્રેમ 💌</h2>
+            <blockquote id="family-message-body" class="note-quote">
+              પ્રિય મમ્મી અને પપ્પા, તમે બંને મારી આખી દુનિયા છો!
+            </blockquote>
+
+            <div class="love-meter-box">
+              <div class="love-meter-head">
+                <span>તમારા માટે દીકરીનો પ્રેમ</span>
+                <strong>∞ / ૧૦૦ 💖</strong>
+              </div>
+              <div class="love-meter">
+                <div class="love-meter-fill"></div>
+              </div>
+            </div>
+
+            <p id="family-signature" class="note-signature">અનંત પ્રેમ સાથે — તમારી દીકરી, પ્રીતિ 🦋💖</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hanging Polaroid Line Carousel Gallery -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">📸 POLAROID MEMORIES</span>
+          <h2 class="section-title">અમારી ફેવરિટ તસવીરો ✨</h2>
+          <p class="section-desc">દોરી પર સુંદર યાદોની ઝલક — ફોટો મોટો જોવા ક્લિક કરો ✨</p>
+        </div>
+
+        <div class="polaroid-stage reveal-up" id="polaroid-stage" data-parallax="14">
+          <svg class="polaroid-rope-svg" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,14 Q600,66 1200,14" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="6" transform="translate(0,3)" />
+            <path d="M0,14 Q600,66 1200,14" fill="none" stroke="#FFD1B3" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+
+          <div id="polaroid-viewport" class="polaroid-viewport" aria-label="પોલરોઇડ ફોટો કેરોસેલ">
+            <div id="polaroid-track" class="polaroid-track">
+              <p class="loading-text">ફોટા લોડ થઈ રહ્યા છે...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap Gujarati Wishes & Quotes Section -->
+    <section id="wishes-quotes" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">💫 HEARTFELT QUOTES</span>
+          <h2 class="section-title">શુભેચ્છા અને પ્રેમભર્યા શબ્દો 💌</h2>
+        </div>
+
+        <div id="roadmap-shell" class="roadmap-shell">
+          <div class="roadmap-rail" aria-hidden="true">
+            <span class="roadmap-cap roadmap-cap-start">💖</span>
+            <div id="roadmap-rail-fill" class="roadmap-rail-fill"></div>
+            <span class="roadmap-cap roadmap-cap-end">✨</span>
+          </div>
+
+          <div id="wish-rows-list" class="wish-rows-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fruit-Sticker Style Thank You Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="sticker-footer-card reveal-up" data-parallax="10">
+        <!-- Interactive Die-Cut Fruit & Vibe Stickers -->
+        <button type="button" class="diecut-sticker sticker-pos-1 sticker-pink" aria-label="Sweet Love સ્ટિકર">
+          <span>🍓</span> Sweet Love
+        </button>
+        <button type="button" class="diecut-sticker sticker-pos-2 sticker-orange" aria-label="Fresh Vibes સ્ટિકર">
+          <span>🍊</span> Fresh Vibes
+        </button>
+        <button type="button" class="diecut-sticker sticker-pos-3 sticker-violet" aria-label="OG Couple સ્ટિકર">
+          <span>🍇</span> OG Couple
+        </button>
+        <button type="button" class="diecut-sticker sticker-pos-4 sticker-peach" aria-label="3 Dec Party સ્ટિકર">
+          <span>🥭</span> ૩ ડિસેમ્બર
+        </button>
+        <button type="button" class="diecut-sticker sticker-pos-5 sticker-cherry" aria-label="Always Young સ્ટિકર">
+          <span>🍒</span> Always Young
+        </button>
+        <button type="button" class="diecut-sticker sticker-pos-6 sticker-gold" aria-label="Best Parents સ્ટિકર">
+          <span>🍍</span> Best Parents
+        </button>
+
+        <span class="footer-eyebrow">💖 THANK YOU &amp; STAY FRESH</span>
+        <h2 class="footer-big-title">લવ યુ મમ્મી &amp; પપ્પા! 🥳</h2>
+        <p class="footer-blessings">“હંમેશા ખુશ રહો, હસતાં રહો — તમારી દીકરી પ્રીતિ તરફથી અનંત પ્રેમ અને શુભેચ્છાઓ!”</p>
+
+        <div class="sticker-tray-mobile" id="sticker-tray-mobile"></div>
+
+        <div class="footer-bottom-bar">
+          <span class="footer-meta-pill">📅 ૩ ડિસેમ્બર સ્પેશિયલ</span>
+          <p id="footer-names" class="footer-names">Made with 💖 by પ્રીતિ • મમ્મી &amp; પપ્પા એનિવર્સરી</p>
+          <a href="#hero" class="footer-top-btn">↑ ઉપર જાઓ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="તસવીર પૂર્ણ દૃશ્ય">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="બંધ કરો">✕</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="અગાઉની તસવીર">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="આગળની તસવીર">›</button>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

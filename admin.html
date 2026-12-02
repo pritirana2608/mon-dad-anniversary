@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>એડમિન પેનલ • શુભ લગ્ન વર્ષગાંઠ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Login Gate (Only visible until authenticated) -->
+  <main id="login-view" class="login-screen">
+    <div class="login-card">
+      <div class="lock-icon" aria-hidden="true">🔐</div>
+      <h1>એડમિન પેનલ</h1>
+      <p class="login-subtitle">માત્ર એડમિનિસ્ટ્રેટર માટે — વેબસાઇટ અને ફોટો મેનેજમેન્ટ</p>
+      <div id="mode-pill" class="mode-pill">મોડ તપાસાઈ રહ્યો છે...</div>
+
+      <form id="login-form" class="form-stack">
+        <label for="admin-password">એડમિન પાસવર્ડ</label>
+        <input
+          type="password"
+          id="admin-password"
+          name="password"
+          placeholder="પાસવર્ડ દાખલ કરો"
+          required
+          autocomplete="current-password"
+        />
+        <button type="submit" class="btn-primary">પ્રવેશ કરો (Login)</button>
+        <p id="login-error" class="error-msg" hidden></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Authenticated Admin Dashboard -->
+  <div id="dashboard-view" class="dashboard-shell" hidden>
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div>
+          <h1>🪔 વર્ષગાંઠ એડમિન પેનલ</h1>
+          <span id="runtime-status" class="status-badge">Connected</span>
+        </div>
+        <div class="header-actions">
+          <a href="index.html" target="_blank" rel="noopener" class="btn-outline">વેબસાઇટ જુઓ ↗</a>
+          <button type="button" id="logout-btn" class="btn-danger-outline">લૉગઆઉટ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+      <!-- GitHub Sync Config (Helpful when hosted on GitHub Pages) -->
+      <section class="admin-card" id="github-config-card">
+        <div class="card-head">
+          <div>
+            <h2>🐙 GitHub Pages Sync સેટિંગ્સ</h2>
+            <p class="muted">
+              જો તમે આ વેબસાઇટ GitHub Pages પર હોસ્ટ કરી છે, તો અહીં GitHub Token ઉમેરો જેથી અપલોડ કરેલા ફોટા સીધા વેબસાઇટ પર લાઈવ થાય. (Token માત્ર તમારા બ્રાઉઝરમાં જ સેવ રહેશે).
+            </p>
+          </div>
+          <span id="github-badge" class="pill pill-muted">Configured નથી</span>
+        </div>
+        <form id="github-form" class="grid-form">
+          <div class="field">
+            <label for="gh-owner">GitHub Username</label>
+            <input type="text" id="gh-owner" placeholder="દા.ત. priti-patel" />
+          </div>
+          <div class="field">
+            <label for="gh-repo">Repository Name</label>
+            <input type="text" id="gh-repo" placeholder="દા.ત. anniversary-website" />
+          </div>
+          <div class="field">
+            <label for="gh-branch">Branch</label>
+            <input type="text" id="gh-branch" value="main" placeholder="main" />
+          </div>
+          <div class="field">
+            <label for="gh-token">GitHub Personal Access Token (repo scope)</label>
+            <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" />
+          </div>
+          <div class="field full-row actions-row">
+            <button type="submit" class="btn-secondary">GitHub સેટિંગ્સ સાચવો</button>
+            <button type="button" id="gh-clear-btn" class="btn-outline">Token હટાવો</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Add Photo Section -->
+      <section class="admin-card">
+        <h2>📸 નવો ફોટો ઉમેરો (વેબસાઇટ પર તરત દેખાશે)</h2>
+        <form id="upload-form" class="grid-form">
+          <div class="field full-row">
+            <label for="photo-file">તસવીર પસંદ કરો (JPG, PNG, WEBP — એક અથવા વધુ)</label>
+            <div id="drop-zone" class="drop-zone">
+              <input type="file" id="photo-file" accept="image/*" multiple required />
+              <p>ફોટો અહીં ડ્રેગ કરો અથવા ક્લિક કરીને પસંદ કરો</p>
+              <div id="upload-preview" class="preview-strip"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="photo-caption">તસવીરનું કૅપ્શન (ગુજરાતીમાં)</label>
+            <input type="text" id="photo-caption" placeholder="દા.ત. મમ્મી અને પપ્પાની યાદગાર પળ" required />
+          </div>
+
+          <div class="field">
+            <label for="photo-year">વર્ષ અથવા પ્રસંગ</label>
+            <input type="text" id="photo-year" placeholder="દા.ત. ૨૦૨૬ અથવા લગ્ન ૧૯૯૯" />
+          </div>
+
+          <div class="field">
+            <label for="photo-category">કેટેગરી</label>
+            <select id="photo-category">
+              <option value="ખાસ પળો">ખાસ પળો</option>
+              <option value="પરિવાર">પરિવાર</option>
+              <option value="ઉજવણી">ઉજવણી</option>
+              <option value="ટ્રિપ &amp; મસ્તી">ટ્રિપ &amp; મસ્તી</option>
+            </select>
+          </div>
+
+          <div class="field checkbox-field">
+            <label class="checkbox-label">
+              <input type="checkbox" id="set-as-hero" />
+              <span>આ ફોટો મુખ્ય Hero ફોટો તરીકે સેટ કરો (પહેલો ફોટો)</span>
+            </label>
+          </div>
+
+          <div class="field full-row">
+            <button type="submit" id="upload-submit-btn" class="btn-primary">
+              ફોટો અપલોડ કરો અને વેબસાઇટ પર ઉમેરો
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Manage Gallery Photos -->
+      <section class="admin-card">
+        <div class="card-head">
+          <h2>🖼️ હાલના ફોટા મેનેજ કરો (<span id="photo-count">0</span>)</h2>
+          <button type="button" id="refresh-gallery-btn" class="btn-outline">રિફ્રેશ</button>
+        </div>
+        <div id="admin-gallery-list" class="admin-gallery-grid"></div>
+      </section>
+
+      <!-- Edit Website Text & Details -->
+      <section class="admin-card">
+        <h2>✍️ વેબસાઇટની માહિતી અને શુભેચ્છા સંદેશ બદલો</h2>
+        <form id="site-data-form" class="grid-form">
+          <div class="field">
+            <label for="father-name">પપ્પાનું નામ</label>
+            <input type="text" id="father-name" required />
+          </div>
+          <div class="field">
+            <label for="mother-name">મમ્મીનું નામ</label>
+            <input type="text" id="mother-name" required />
+          </div>
+          <div class="field">
+            <label for="couple-display">દંપતીનું નામ (હેડિંગ માટે)</label>
+            <input type="text" id="couple-display" required />
+          </div>
+          <div class="field">
+            <label for="years-together">સાથના વર્ષો</label>
+            <input type="text" id="years-together" placeholder="દા.ત. ૨૫" />
+          </div>
+          <div class="field">
+            <label for="date-iso">વર્ષગાંઠની તારીખ (YYYY-MM-DD)</label>
+            <input type="date" id="date-iso" required />
+          </div>
+          <div class="field">
+            <label for="date-gujarati">તારીખ ગુજરાતીમાં</label>
+            <input type="text" id="date-gujarati" placeholder="૩ ડિસેમ્બર, ૨૦૨૬" required />
+          </div>
+          <div class="field full-row">
+            <label for="hero-badge-input">બેજ લખાણ</label>
+            <input type="text" id="hero-badge-input" />
+          </div>
+          <div class="field full-row">
+            <label for="hero-subtitle-input">સબ-ટાઇટલ</label>
+            <input type="text" id="hero-subtitle-input" />
+          </div>
+          <div class="field full-row">
+            <label for="family-message-input">પરિવારનો મુખ્ય શુભેચ્છા સંદેશ</label>
+            <textarea id="family-message-input" rows="4"></textarea>
+          </div>
+          <div class="field full-row">
+            <label for="family-signature-input">સહી / પરિવારનું નામ</label>
+            <input type="text" id="family-signature-input" />
+          </div>
+          <div class="field full-row">
+            <button type="submit" class="btn-primary">માહિતી સાચવો (Save Changes)</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Change Admin Password -->
+      <section class="admin-card">
+        <h2>🔑 એડમિન પાસવર્ડ બદલો</h2>
+        <form id="password-form" class="grid-form">
+          <div class="field">
+            <label for="new-admin-password">નવો પાસવર્ડ (ઓછામાં ઓછા ૪ અક્ષર)</label>
+            <input type="password" id="new-admin-password" minlength="4" required />
+          </div>
+          <div class="field">
+            <label for="confirm-admin-password">પાસવર્ડ ફરીથી લખો</label>
+            <input type="password" id="confirm-admin-password" minlength="4" required />
+          </div>
+          <div class="field full-row">
+            <button type="submit" class="btn-secondary">પાસવર્ડ અપડેટ કરો</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

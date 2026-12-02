@@ -1,0 +1,44 @@
+{
+  "photos": [
+    {
+      "id": "photo-selfie-trio",
+      "src": "uploads/family-selfie-trio.jpg",
+      "caption": "કૂલ સેલ્ફી — પ્રીતિ, મમ્મી & પપ્પા 😎💖",
+      "year": "Selfie Vibe",
+      "category": "પરિવાર",
+      "createdAt": "2026-12-02T19:59:00.000Z"
+    },
+    {
+      "id": "photo-sunset-couple",
+      "src": "uploads/mom-dad-sunset.jpg",
+      "caption": "સનસેટ વાઇબ્સ & OG Couple Goals ✨🌅",
+      "year": "Golden Hour",
+      "category": "ખાસ પળો",
+      "createdAt": "2026-12-02T19:52:00.000Z"
+    },
+    {
+      "id": "photo-beach-trio",
+      "src": "uploads/family-beach-trio.jpg",
+      "caption": "મમ્મી, પ્રીતિ અને પપ્પા — Best Trio Forever 🌊🫶",
+      "year": "Beach Day",
+      "category": "પરિવાર",
+      "createdAt": "2026-12-02T19:52:01.000Z"
+    },
+    {
+      "id": "photo-home-couple",
+      "src": "uploads/mom-dad-home.jpg",
+      "caption": "ઘરની ખુશી અને સદા હસતી જોડી 💖🏡",
+      "year": "Sweet Home",
+      "category": "ખાસ પળો",
+      "createdAt": "2026-12-02T19:52:02.000Z"
+    },
+    {
+      "id": "photo-lake-couple",
+      "src": "uploads/mom-dad-lake.jpg",
+      "caption": "સુંદર યાદો — દરેક સફરમાં સાથે ✨🌿",
+      "year": "Throwback",
+      "category": "ઉજવણી",
+      "createdAt": "2026-12-02T19:52:03.000Z"
+    }
+  ]
+}
