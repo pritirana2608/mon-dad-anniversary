@@ -25,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -34,7 +34,7 @@ body {
   background-color: var(--bg-light);
   color: var(--text-dark);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .container {
@@ -955,6 +955,69 @@ body.is-locked {
   font-size: 1.05rem;
 }
 
+/* Scroll-Pinned Hanging Polaroid Line Gallery */
+.gallery-pin-section {
+  padding: 0;
+}
+
+.gallery-pin-track {
+  position: relative;
+  height: 240vh;
+}
+
+.gallery-sticky-frame {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 2.2rem 0;
+}
+
+.gallery-sticky-frame .container {
+  width: min(1140px, 92%);
+}
+
+.polaroid-scroll-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: min(320px, 84%);
+  margin: 0.35rem auto 0;
+}
+
+.polaroid-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(253, 246, 238, 0.2);
+  overflow: hidden;
+}
+
+.polaroid-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--champagne), var(--ivory), var(--powder));
+  transition: transform 0.08s linear;
+}
+
+.polaroid-step-badge {
+  flex-shrink: 0;
+  padding: 0.18rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(253, 246, 238, 0.16);
+  border: 1px solid rgba(218, 189, 157, 0.45);
+  color: var(--champagne);
+}
+
 /* Hanging Polaroid Line Carousel */
 .polaroid-stage {
   position: relative;
@@ -1185,8 +1248,8 @@ body.is-locked {
   gap: 0;
 }
 
-/* Odd rows: Left = Photo, Center = Road Node, Right = Quote */
-.wish-photo-col {
+/* Odd rows (1st, 3rd): Left = Quote, Center = Road Node, Right = Photo */
+.wish-quote-col {
   grid-column: 1;
   grid-row: 1;
   padding-right: 14px;
@@ -1204,7 +1267,7 @@ body.is-locked {
   height: 60px;
 }
 
-.wish-quote-col {
+.wish-photo-col {
   grid-column: 3;
   grid-row: 1;
   padding-left: 14px;
@@ -1212,15 +1275,15 @@ body.is-locked {
   justify-content: flex-start;
 }
 
-/* Even rows: Left = Quote, Center = Road Node, Right = Photo */
-.wish-story-row.is-reversed .wish-quote-col {
+/* Even rows (2nd, 4th): Left = Photo, Center = Road Node, Right = Quote */
+.wish-story-row.is-photo-left .wish-photo-col {
   grid-column: 1;
   padding-left: 0;
   padding-right: 14px;
   justify-content: flex-end;
 }
 
-.wish-story-row.is-reversed .wish-photo-col {
+.wish-story-row.is-photo-left .wish-quote-col {
   grid-column: 3;
   padding-right: 0;
   padding-left: 14px;
@@ -1687,6 +1750,49 @@ body.is-locked {
     grid-template-columns: 1fr;
     gap: 1.4rem;
   }
+  .wish-quote-card {
+    padding: 1.4rem 1.2rem;
+  }
+  .reveal-left {
+    transform: translate3d(-28px, 0, 0);
+  }
+  .reveal-right {
+    transform: translate3d(28px, 0, 0);
+  }
+  .hero-section {
+    padding: 1.25rem 0 2.4rem;
+  }
+  .section {
+    padding: 2.5rem 0;
+  }
+  .gallery-pin-section {
+    padding: 0;
+  }
+  .gallery-sticky-frame {
+    padding: 1.15rem 0;
+  }
+  .sticker-footer-card {
+    padding: 2.2rem 1.2rem 1.4rem;
+  }
+  .diecut-sticker {
+    position: static;
+    transform: none !important;
+    font-size: 0.78rem;
+    padding: 0.34rem 0.78rem;
+  }
+  .sticker-tray-mobile {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 1.4rem;
+  }
+  .footer-bottom-bar {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 700px) {
   .roadmap-shell {
     padding: 1.6rem 0 1.8rem;
   }
@@ -1702,7 +1808,7 @@ body.is-locked {
     gap: 2rem;
   }
   .wish-story-row,
-  .wish-story-row.is-reversed {
+  .wish-story-row.is-photo-left {
     grid-template-columns: 44px minmax(0, 1fr);
     gap: 0.9rem 0.75rem;
     align-items: start;
@@ -1727,14 +1833,14 @@ body.is-locked {
     right: -12px;
   }
   .wish-photo-col,
-  .wish-story-row.is-reversed .wish-photo-col {
+  .wish-story-row.is-photo-left .wish-photo-col {
     grid-column: 2;
     grid-row: 1;
     padding: 0;
     justify-content: flex-start;
   }
   .wish-quote-col,
-  .wish-story-row.is-reversed .wish-quote-col {
+  .wish-story-row.is-photo-left .wish-quote-col {
     grid-column: 2;
     grid-row: 2;
     padding: 0;
@@ -1743,40 +1849,6 @@ body.is-locked {
   .wish-photo-card,
   .wish-quote-card {
     max-width: 100%;
-  }
-  .wish-quote-card {
-    padding: 1.4rem 1.2rem;
-  }
-  .reveal-left {
-    transform: translate3d(-28px, 0, 0);
-  }
-  .reveal-right {
-    transform: translate3d(28px, 0, 0);
-  }
-  .hero-section {
-    padding: 1.25rem 0 2.4rem;
-  }
-  .section {
-    padding: 2.5rem 0;
-  }
-  .sticker-footer-card {
-    padding: 2.2rem 1.2rem 1.4rem;
-  }
-  .diecut-sticker {
-    position: static;
-    transform: none !important;
-    font-size: 0.78rem;
-    padding: 0.34rem 0.78rem;
-  }
-  .sticker-tray-mobile {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.55rem;
-    margin-bottom: 1.4rem;
-  }
-  .footer-bottom-bar {
-    justify-content: center;
   }
 }
 

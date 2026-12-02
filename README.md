@@ -75,3 +75,4 @@ npm test
 3. Click **GitHub સેટિંગ્સ સાચવો**.
 4. Now upload any photo — it automatically commits to `uploads/` and `data/gallery.json`, and appears live on the public website for everyone in ~30 seconds!
 # mon-dad-anniversary
+# mon-dad-anniversary

@@ -7,6 +7,15 @@
     return div.innerHTML;
   }
 
+  function toGujaratiNumber(num, padWidth = 0) {
+    const digits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+    const raw = padWidth > 0 ? String(num).padStart(padWidth, '0') : String(num);
+    return raw
+      .split('')
+      .map((ch) => digits[Number(ch)] ?? ch)
+      .join('');
+  }
+
   async function fetchJson(path) {
     const res = await fetch(`${path}?v=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) {
@@ -142,6 +151,29 @@
       }
 
       const vh = window.innerHeight || 1;
+      const galleryTrack = document.getElementById('gallery-pin-track');
+      if (galleryTrack) {
+        const gRect = galleryTrack.getBoundingClientRect();
+        const travel = Math.max(1, galleryTrack.offsetHeight - vh);
+        const gProgress = Math.max(0, Math.min(1, -gRect.top / travel));
+        polaroidState.scrollProgress = gProgress;
+        const maxStep = Math.max(0, (polaroidState.photoCount || polaroidState.cards.length) - 1);
+        polaroidState.targetOffset = gProgress * maxStep;
+        if (reduced) {
+          polaroidState.activeOffset = polaroidState.targetOffset;
+        }
+        const fillEl = document.getElementById('polaroid-progress-fill');
+        if (fillEl) fillEl.style.transform = `scaleX(${gProgress.toFixed(4)})`;
+        const badgeEl = document.getElementById('polaroid-step-badge');
+        if (badgeEl && polaroidState.photoCount > 0) {
+          const currentIdx = Math.min(
+            polaroidState.photoCount,
+            Math.max(1, Math.round(gProgress * (polaroidState.photoCount - 1)) + 1)
+          );
+          badgeEl.textContent = `${toGujaratiNumber(currentIdx)} / ${toGujaratiNumber(polaroidState.photoCount)}`;
+        }
+      }
+
       if (roadmapShell && roadmapFill) {
         if (reduced) {
           roadmapFill.style.transform = 'scaleY(1)';
@@ -388,15 +420,6 @@
     renderWishesQuotes(Array.isArray(data.wishes) ? data.wishes : [], photos);
   }
 
-  function toGujaratiStep(num) {
-    const digits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
-    return String(num)
-      .padStart(2, '0')
-      .split('')
-      .map((ch) => digits[Number(ch)] ?? ch)
-      .join('');
-  }
-
   function renderWishesQuotes(wishes, photos) {
     const container = document.getElementById('wish-rows-list');
     if (!container) return;
@@ -408,19 +431,25 @@
 
     container.innerHTML = wishes
       .map((wish, idx) => {
-        const isReversed = idx % 2 === 1;
+        // 1st (idx 0): Quote LEFT, Photo RIGHT; 2nd (idx 1): Photo LEFT, Quote RIGHT; vice versa
+        const photoLeft = idx % 2 === 1;
         const photoSrc = wish.photo || (photos.length ? photos[idx % photos.length].src : '');
-        const photoAnim = isReversed ? 'reveal-right' : 'reveal-left';
-        const quoteAnim = isReversed ? 'reveal-left' : 'reveal-right';
-        const stepBadge = toGujaratiStep(idx + 1);
+        const quoteAnim = photoLeft ? 'reveal-right' : 'reveal-left';
+        const photoAnim = photoLeft ? 'reveal-left' : 'reveal-right';
+        const stepBadge = toGujaratiNumber(idx + 1, 2);
 
         return `
-        <article class="wish-story-row ${isReversed ? 'is-reversed' : ''}">
-          <div class="wish-photo-col ${photoAnim}">
-            <div class="wish-photo-card">
-              <div class="wish-photo-inner">
-                <img class="photo-backdrop" src="${escapeHtml(photoSrc)}" alt="" aria-hidden="true" loading="lazy" />
-                <img class="photo-fg" src="${escapeHtml(photoSrc)}" alt="${escapeHtml(wish.tag || 'મમ્મી અને પપ્પા')}" loading="lazy" />
+        <article class="wish-story-row ${photoLeft ? 'is-photo-left' : ''}">
+          <div class="wish-quote-col ${quoteAnim}">
+            <div class="wish-quote-card">
+              <div class="wish-card-meta-top">
+                <span class="wish-step-label">પગલું ${escapeHtml(stepBadge)}</span>
+                ${wish.tag ? `<span class="wish-tag-pill">${escapeHtml(wish.tag)}</span>` : ''}
+              </div>
+              <p class="wish-quote-text"><span class="wish-quote-mark" aria-hidden="true">“</span>${escapeHtml(wish.message)}</p>
+              <div class="wish-author-line">
+                <span>— ${escapeHtml(wish.author || 'પ્રીતિ')}</span>
+                ${wish.relation ? `<span class="wish-relation-note">${escapeHtml(wish.relation)}</span>` : ''}
               </div>
             </div>
           </div>
@@ -433,16 +462,11 @@
             <span class="roadmap-arm roadmap-arm-right"></span>
           </div>
 
-          <div class="wish-quote-col ${quoteAnim}">
-            <div class="wish-quote-card">
-              <div class="wish-card-meta-top">
-                <span class="wish-step-label">પગલું ${escapeHtml(stepBadge)}</span>
-                ${wish.tag ? `<span class="wish-tag-pill">${escapeHtml(wish.tag)}</span>` : ''}
-              </div>
-              <p class="wish-quote-text"><span class="wish-quote-mark" aria-hidden="true">“</span>${escapeHtml(wish.message)}</p>
-              <div class="wish-author-line">
-                <span>— ${escapeHtml(wish.author || 'પ્રીતિ')}</span>
-                ${wish.relation ? `<span class="wish-relation-note">${escapeHtml(wish.relation)}</span>` : ''}
+          <div class="wish-photo-col ${photoAnim}">
+            <div class="wish-photo-card">
+              <div class="wish-photo-inner">
+                <img class="photo-backdrop" src="${escapeHtml(photoSrc)}" alt="" aria-hidden="true" loading="lazy" />
+                <img class="photo-fg" src="${escapeHtml(photoSrc)}" alt="${escapeHtml(wish.tag || 'મમ્મી અને પપ્પા')}" loading="lazy" />
               </div>
             </div>
           </div>
@@ -465,11 +489,13 @@
     grid.innerHTML = tiles.join('');
   }
 
-  // Hanging Polaroid Line Carousel (automatic smooth continuous clothesline glide)
+  // Scroll-Pinned Hanging Polaroid Line Gallery (scroll drives photos 1..N, then page resumes)
   const polaroidState = {
     activeOffset: 0,
+    targetOffset: 0,
+    scrollProgress: 0,
+    photoCount: 0,
     lastTime: 0,
-    isHovered: false,
     isVisible: true,
     rafId: null,
     cards: []
@@ -504,11 +530,15 @@
     const dt = polaroidState.lastTime ? Math.min(0.05, (now - polaroidState.lastTime) / 1000) : 0;
     polaroidState.lastTime = now;
 
-    if (!reducedMotion && !polaroidState.isHovered) {
-      polaroidState.activeOffset += dt * 0.28;
+    const diff = polaroidState.targetOffset - polaroidState.activeOffset;
+    if (reducedMotion || Math.abs(diff) < 0.0005) {
+      polaroidState.activeOffset = polaroidState.targetOffset;
+    } else {
+      polaroidState.activeOffset += diff * Math.min(1, dt * 11);
     }
 
     const { vw, cardW, step } = getCardStep();
+    const glideTilt = reducedMotion ? 0 : Math.max(-4.5, Math.min(4.5, -diff * 5.5));
 
     polaroidState.cards.forEach((card, i) => {
       const dist = wrapSignedDistance(i, polaroidState.activeOffset, count);
@@ -516,8 +546,7 @@
       const t = Math.max(0, Math.min(1, centerX / vw));
       // Quadratic Bezier Y matching SVG M0,14 Q600,66 1200,14
       const ropeY = (1 - t) * (1 - t) * 14 + 2 * (1 - t) * t * 66 + t * t * 14;
-      const idleBreeze = reducedMotion ? 0 : Math.sin(now * 0.0018 + i * 1.45) * 2.1;
-      const glideTilt = reducedMotion || polaroidState.isHovered ? 0 : -1.8;
+      const idleBreeze = reducedMotion ? 0 : Math.sin(now * 0.0018 + i * 1.45) * 1.9;
       const angle = glideTilt + idleBreeze + dist * 1.5;
       const absDist = Math.abs(dist);
       const scale = Math.max(0.86, 1.03 - absDist * 0.07);
@@ -538,13 +567,6 @@
   function setupPolaroidInteractions() {
     const vp = document.getElementById('polaroid-viewport');
     if (!vp) return;
-
-    vp.addEventListener('mouseenter', () => {
-      polaroidState.isHovered = true;
-    });
-    vp.addEventListener('mouseleave', () => {
-      polaroidState.isHovered = false;
-    });
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
@@ -569,6 +591,21 @@
     }
 
     filteredPhotos = allPhotos;
+    polaroidState.photoCount = filteredPhotos.length;
+
+    const pinTrack = document.getElementById('gallery-pin-track');
+    if (pinTrack) {
+      pinTrack.style.height = filteredPhotos.length > 1
+        ? `${Math.max(210, filteredPhotos.length * 46)}vh`
+        : 'auto';
+    }
+
+    const badgeEl = document.getElementById('polaroid-step-badge');
+    if (badgeEl) {
+      badgeEl.textContent = filteredPhotos.length
+        ? `${toGujaratiNumber(1)} / ${toGujaratiNumber(filteredPhotos.length)}`
+        : '૦ / ૦';
+    }
 
     if (!filteredPhotos.length) {
       track.innerHTML = '<p class="empty-gallery">હજી કોઈ ફોટો નથી 📸</p>';
@@ -576,7 +613,7 @@
       return;
     }
 
-    // Ensure at least 4 cards on the line so even filtered views loop seamlessly
+    // Ensure at least 4 cards on the line so even small sets look full
     const displayPhotos = [];
     const minLoopCount = Math.max(4, filteredPhotos.length);
     for (let i = 0; i < minLoopCount; i += 1) {
@@ -585,6 +622,7 @@
     }
 
     polaroidState.activeOffset = 0;
+    polaroidState.targetOffset = 0;
     polaroidState.lastTime = 0;
 
     track.innerHTML = displayPhotos

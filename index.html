@@ -154,24 +154,35 @@
       </div>
     </section>
 
-    <!-- Hanging Polaroid Line Carousel Gallery -->
-    <section id="gallery" class="section">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-tag">📸 POLAROID MEMORIES</span>
-          <h2 class="section-title">અમારી ફેવરિટ તસવીરો ✨</h2>
-          <p class="section-desc">દોરી પર સુંદર યાદોની ઝલક — ફોટો મોટો જોવા ક્લિક કરો ✨</p>
-        </div>
+    <!-- Scroll-Pinned Hanging Polaroid Line Gallery -->
+    <section id="gallery" class="section gallery-pin-section">
+      <div id="gallery-pin-track" class="gallery-pin-track">
+        <div class="gallery-sticky-frame">
+          <div class="container">
+            <div class="section-header reveal-up">
+              <span class="section-tag">📸 POLAROID MEMORIES</span>
+              <h2 class="section-title">અમારી ફેવરિટ તસવીરો ✨</h2>
+              <p class="section-desc">નીચે સ્ક્રોલ કરો — બધા ફોટા જોવાઈ ગયા પછી પેજ આગળ વધશે ✨</p>
+            </div>
 
-        <div class="polaroid-stage reveal-up" id="polaroid-stage" data-parallax="14">
-          <svg class="polaroid-rope-svg" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,14 Q600,66 1200,14" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="6" transform="translate(0,3)" />
-            <path d="M0,14 Q600,66 1200,14" fill="none" stroke="#FFD1B3" stroke-width="3.2" stroke-linecap="round" />
-          </svg>
+            <div class="polaroid-stage reveal-up" id="polaroid-stage">
+              <svg class="polaroid-rope-svg" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,14 Q600,66 1200,14" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="6" transform="translate(0,3)" />
+                <path d="M0,14 Q600,66 1200,14" fill="none" stroke="#FFD1B3" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
 
-          <div id="polaroid-viewport" class="polaroid-viewport" aria-label="પોલરોઇડ ફોટો કેરોસેલ">
-            <div id="polaroid-track" class="polaroid-track">
-              <p class="loading-text">ફોટા લોડ થઈ રહ્યા છે...</p>
+              <div id="polaroid-viewport" class="polaroid-viewport" aria-label="પોલરોઇડ ફોટો કેરોસેલ">
+                <div id="polaroid-track" class="polaroid-track">
+                  <p class="loading-text">ફોટા લોડ થઈ રહ્યા છે...</p>
+                </div>
+              </div>
+
+              <div class="polaroid-scroll-footer" aria-hidden="true">
+                <div class="polaroid-progress-track">
+                  <div id="polaroid-progress-fill" class="polaroid-progress-fill"></div>
+                </div>
+                <span id="polaroid-step-badge" class="polaroid-step-badge">૧ / ૫</span>
+              </div>
             </div>
           </div>
         </div>
